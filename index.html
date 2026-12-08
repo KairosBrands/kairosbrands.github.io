@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kairos Brands</title>
+<meta name="claude:search" content="A company website for Kairos Brands, a parent company that builds consumer brands in supplements, beauty and retail with direct-response marketing. Visitors read the company story and click into live demos of its operating system: a research map, a concept matrix, a brief checker, a production board, an AI agent floor and a media desk, then see open roles for strategists, video editors and CRO. Classical Greek look: marble white, ink black, laurel green, temple line drawing and serif headings.">
+<meta name="description" content="Kairos Brands builds and scales consumer brands in supplements, beauty and retail, run on a direct-response operating system: research, creative, AI agents and media, end to end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: stoic and classical; calm authority, few words, nothing loud. Kairos = the decisive moment.
+   IDEA: a Greek temple of brands: columns as pillars, engraved line art, marble and obsidian.
+   PICTURE: a precise temple facade in fine ink line on marble; an obsidian console where the systems run, every name redacted.
+   COLOUR and TYPE: marble #f3f3f0, ink #151617, laurel #5c6b45, obsidian #121312; Cormorant Garamond + Inter.
+   LAYOUT: nav > hero (words | temple) > meander > figures > console > path > collection > company > contact > footer. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#111211);--ink:light-dark(#151617,#eeede8);--soft:light-dark(#5d5f5c,#a3a49e);--line:light-dark(#d9d8d2,#2a2b29);--panel:light-dark(#e8e7e2,#1a1b19);--lau:light-dark(#5c6b45,#a9b98a);--laul:#b9c79a;--obs:#121312;--obs2:#1a1c1a;--obsl:#2c2f2b;--cink:#ecebe6;--csoft:#9c9e97;--marble:#d8d4c6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(46px,6.4vw,80px)}
+h2{font-size:clamp(36px,4.4vw,56px)}
+h3{font-size:26px;line-height:1.1}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,112px) max(5vw,16px)}
+.soft{color:var(--soft)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lau);outline-offset:3px;border-radius:4px}
+.meander{height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0 16.5H36M0 1.5H36M3 16.5V5H15V13H9V9' fill='none' stroke='%23151617' stroke-width='1.4'/%3E%3Cpath d='M21 16.5V5H33V13H27V9' fill='none' stroke='%23151617' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x center;opacity:.85}
+:root[data-theme=dark] .meander{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .meander{filter:invert(1)}}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+.logo{font:600 25px "Cormorant Garamond",serif;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;display:inline-block}
+nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:none;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(84vh,780px);border-bottom:1px solid var(--line)}
+.hero .copy{padding:clamp(40px,6vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.def{font:italic 500 21px/1.4 "Cormorant Garamond",serif;color:var(--soft);border-left:2px solid var(--lau);padding-left:14px;max-width:28em}
+.def b{font-style:normal;color:var(--ink)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:33em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.art{background:linear-gradient(180deg,#ecebe6,#e2e1db);position:relative;overflow:hidden;min-height:440px;border-left:1px solid var(--line)}
+.art>svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;background:rgba(250,250,248,.92);color:#151617;border:1px solid #d3d1ca;border-radius:3px;padding:10px 14px;box-shadow:0 12px 30px rgba(20,20,18,.08);font-size:13.5px;line-height:1.4;max-width:230px}
+.chip b{display:block;font:600 19px "Cormorant Garamond",serif}
+.chip .ok{color:#4d5b38;font-weight:600}
+.spark{display:block;width:150px;height:30px;margin-top:4px}
+.c1{top:6%;left:5%}.c2{top:6%;right:5%}
+.marq{background:var(--obs);color:var(--cink);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-flex;gap:36px;padding:14px 0;animation:mq 44s linear infinite;font:500 21px "Cormorant Garamond",serif}
+.marq span::after{content:"·";color:var(--laul);margin-left:36px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{padding:32px max(2vw,12px);border-inline-start:1px solid var(--line);text-align:center}
+.fig:first-child{border-inline-start:0}
+.fig b{display:block;font:600 clamp(44px,4.4vw,60px)/1 "Cormorant Garamond",serif;margin-bottom:8px}
+.fig span{color:var(--soft);font-size:15px}
+.figs{border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.head p{color:var(--soft);font-size:17px;max-width:36em}
+/* console */
+.sys{background:var(--obs);color:var(--cink)}
+.sys .head p{color:var(--csoft)}
+.sys .meander{filter:invert(1);opacity:.35;margin-bottom:clamp(30px,4vw,48px)}
+.col{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tile{text-align:left;background:var(--obs2);border:1px solid var(--obsl);border-radius:3px;padding:16px 14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:44px;transition:border-color .2s}
+.tile:hover{border-color:#4a4f47}
+.tile[aria-selected=true]{border-color:var(--laul);background:#1f221e}
+.tile .gl{font:600 30px/1 "Cormorant Garamond",serif;color:var(--laul)}
+.tile h3{font-size:21px}
+.tile small{color:var(--csoft);font-size:13px;line-height:1.4}
+.stage{background:var(--obs2);border:1px solid var(--obsl);border-radius:3px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.bar{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--obsl);flex-wrap:wrap}
+.bar b{font:600 20px "Cormorant Garamond",serif}
+.bar span{color:var(--csoft);font-size:13px}
+.pane{padding:clamp(16px,2.4vw,28px);min-height:430px}
+.pane .sub{color:var(--csoft);font-size:15px;margin-bottom:18px;max-width:54em}
+.sample{color:var(--csoft);font-size:13px;margin-top:14px}
+.cbtn{background:#222520;border:1px solid var(--obsl);color:var(--cink);border-radius:2px;padding:0 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:500}
+.cbtn[aria-pressed=true],.cbtn.go{background:var(--laul);color:#151617;border-color:var(--laul)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.rx{display:inline-block;height:.8em;border-radius:2px;background:#3a3e38;vertical-align:-1px}
+/* research */
+.rmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rcol h5{margin:0 0 8px;font:600 13px Inter,sans-serif;color:var(--csoft)}
+.nd{display:block;width:100%;text-align:left;background:#141614;border:1px solid var(--obsl);border-radius:3px;padding:10px 12px;margin-bottom:8px;cursor:pointer;min-height:44px;font-size:14.5px;font-weight:500}
+.nd small{display:block;color:var(--csoft);font-weight:400;font-size:12.5px;margin-top:2px}
+.nd.on{border-color:var(--laul);background:#1f221e}
+.quote{background:#141614;border-left:2px solid var(--laul);padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.6}
+.quote small{display:block;color:var(--csoft);font-size:12px;margin-top:6px}
+/* matrix */
+.mx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.scroll{overflow-x:auto}
+table.grid{border-collapse:separate;border-spacing:5px;width:100%;min-width:460px;font-size:13px}
+.grid th{font-weight:500;color:var(--csoft);text-align:left;padding:2px 4px;white-space:nowrap}
+.grid td button{width:100%;height:44px;border-radius:2px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:12.5px}
+.grid td button.on{outline:2px solid var(--cink);outline-offset:1px}
+.k0{background:#1d201c;color:var(--csoft)}.k1{background:#30362a;color:#cfd6c0}.k2{background:#58663f;color:#eef2e4}.k3{background:#9aab76;color:#141612}.k4{background:#2e2b26;color:#b9b2a2}
+.card{background:#141614;border:1px solid var(--obsl);border-radius:3px;padding:16px}
+.card .t{font:600 24px "Cormorant Garamond",serif}
+.card dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}
+.card dt{color:var(--csoft)}.card dd{margin:0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--csoft);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px}
+/* brief */
+.bf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.doc{background:#efeee9;color:#151617;border-radius:3px;padding:18px 20px;font-size:14px}
+.doc h6{margin:0 0 4px;font:600 12px Inter,sans-serif;color:#6a6c68}
+.doc .nm{font:600 22px "Cormorant Garamond",serif;margin-bottom:12px;overflow-wrap:anywhere}
+.doc p{margin:0 0 12px}
+.doc .rx{background:#c9c7bf}
+.gates{list-style:none;margin:0;padding:0}
+.gates li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--obsl);font-size:14.5px}
+.gates li i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #474b44;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.gates li.ok i{background:var(--laul);border-color:var(--laul);color:#151617}
+.gates li.run i{border-color:var(--laul);border-top-color:transparent;animation:spin .8s linear infinite}
+.gates li small{display:block;color:var(--csoft);font-size:12.5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.verdict{margin-top:14px;font-weight:600;min-height:24px}.gives{margin-top:18px;padding:12px 16px;border-left:2px solid var(--laul);background:#141614;font-size:15px;color:var(--cink)}.gives b{color:var(--laul);font-weight:600}
+/* pipeline */
+.kb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kc{background:#141614;border-radius:3px;padding:10px;min-height:260px}
+.kc h5{margin:2px 4px 10px;font:600 13px Inter,sans-serif;color:var(--csoft);display:flex;justify-content:space-between}
+.kc h5 b{color:var(--cink)}
+.kt{display:block;width:100%;text-align:left;background:var(--obs2);border:1px solid var(--obsl);border-radius:3px;padding:9px 10px;margin-bottom:8px;cursor:pointer;font-size:13px;line-height:1.35;min-height:44px}
+.kt:hover{border-color:var(--laul)}
+.kt b{font:600 17px "Cormorant Garamond",serif}
+.kt small{display:block;color:var(--csoft);font-size:11.5px;margin-top:3px}
+.kt .tg{display:inline-block;font-size:11px;font-weight:600;border-radius:2px;padding:0 6px;margin-top:5px;background:#272b24;color:var(--laul)}
+/* agents */
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.agt{text-align:left;background:#141614;border:1px solid var(--obsl);border-radius:3px;padding:14px;cursor:pointer;min-height:44px}
+.agt.on{border-color:var(--laul)}
+.agt b{display:flex;align-items:center;gap:8px;font:600 19px "Cormorant Garamond",serif}
+.agt b i{width:8px;height:8px;border-radius:50%;background:var(--laul);box-shadow:0 0 0 0 rgba(185,199,154,.6);animation:pulse 2.2s infinite}
+.agt b i.idle{background:#555952;animation:none}
+.agt small{display:block;color:var(--csoft);font-size:13px;margin-top:4px}
+.agt .meter{height:4px;background:#252923;margin-top:10px;overflow:hidden}.agt .meter i{display:block;height:100%;background:var(--laul)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(185,199,154,0)}100%{box-shadow:0 0 0 0 rgba(185,199,154,0)}}
+.log{margin-top:14px;background:#0b0c0b;border:1px solid var(--obsl);border-radius:3px;padding:12px 14px;font:13px/1.75 ui-monospace,Consolas,monospace;color:#b5b8b0;min-height:150px}
+.log span{color:var(--laul)}
+/* desk */
+.desk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.chart{position:relative;height:330px;background:#141614;border-radius:3px}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.read{font-size:14px;margin-top:10px;min-height:42px}
+.hb{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.hb .b{height:8px;background:#252923;overflow:hidden}.hb .b i{display:block;height:100%;background:var(--laul)}
+.hb span:last-child{text-align:right;color:var(--csoft);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpis div{background:#141614;border-radius:3px;padding:10px 12px}
+.kpis b{display:block;font:600 26px "Cormorant Garamond",serif;white-space:nowrap}
+.kpis span{font-size:12px;color:var(--csoft)}
+/* path */
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.fs{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px 14px 0 0;cursor:pointer}
+.fs em{font:italic 600 20px "Cormorant Garamond",serif;color:var(--lau)}
+.fs b{display:block;font:600 24px "Cormorant Garamond",serif;margin:2px 0 6px}
+.fs span{font-size:14px;color:var(--soft);line-height:1.45}
+.fs:hover,.fs.on{border-top:2px solid var(--ink);padding-top:15px}
+/* collection */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cat{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column}
+.cat .ph{height:clamp(220px,24vw,300px);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.cat .ph svg{height:76%;width:auto;max-width:80%}
+.cat .tx{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.cat .tx p{color:var(--soft)}
+.cat .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin-top:6px;border-top:1px solid var(--line);padding-top:12px}
+.cat .row b{font-weight:600}.cat .row span{white-space:nowrap}
+.p1{background:#ecebe6}.p2{background:#dfe3d4}.p3{background:#151617}
+/* company */
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.model .txt p{color:var(--soft);font-size:17px;margin-top:16px}
+.temple2{display:grid;gap:0}
+.ped{display:block;width:100%;height:56px;color:var(--ink)}
+.ent{background:var(--ink);color:var(--bg);text-align:center;padding:12px;font:600 22px "Cormorant Garamond",serif;margin-top:4px}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 4%}
+.pil div{background:var(--panel);border-left:1px solid var(--line);border-right:1px solid var(--line);padding:22px 10px;text-align:center;min-height:170px;background-image:repeating-linear-gradient(90deg,transparent 0 14px,color-mix(in srgb,var(--ink) 7%,transparent) 14px 15px)}
+.pil b{display:block;font:600 20px "Cormorant Garamond",serif;background:var(--panel);padding:2px 0}
+.pil small{display:block;color:var(--soft);font-size:13px;background:var(--panel)}
+.stb{height:10px;background:var(--ink);margin:0 1%}.stb+.stb{margin:4px 0 0;opacity:.85}
+/* careers */
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.lv{background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px}
+
+.lv em{font:italic 600 20px "Cormorant Garamond",serif;color:var(--lau)}
+.lv h3{font-size:28px}
+.lv p{color:var(--soft);font-size:15px}
+.lv ul{margin:4px 0 0;padding-left:18px;font-size:15px;display:grid;gap:6px}
+.lv .yrs{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.roles .lv{border-top-color:var(--lau)}
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,64px);margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.look ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:k}
+.look li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;font-size:16px}
+.look li::before{counter-increment:k;content:counter(k,upper-roman);font:600 22px "Cormorant Garamond",serif;color:var(--lau)}
+.look li b{display:block}
+.look li span{color:var(--soft);font-size:15px}
+.apply{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.apply span{color:var(--soft);font-size:15px;max-width:34em}
+@media(max-width:900px){.ladder,.roles,.look{grid-template-columns:minmax(0,1fr)}}/* contact */
+.contact{background:var(--obs);color:var(--cink);border-top:1px solid var(--obsl)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.contact p{font-size:18px;margin-top:16px;max-width:32em;color:var(--csoft)}.contact .meander{filter:invert(1);opacity:.35;margin-bottom:28px}
+.cbox{background:var(--obs2);color:var(--cink);border:1px solid var(--obsl);border-top:2px solid var(--laul);border-radius:3px;padding:28px;display:grid;gap:18px;margin:0}
+.cbox dt{font-size:14px;color:var(--csoft)}
+.cbox dd{margin:2px 0 0;font:600 23px "Cormorant Garamond",serif;overflow-wrap:anywhere}
+.cbox dd a{text-decoration:none}.cbox dd a:hover{text-decoration:underline}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+footer i{font-family:"Cormorant Garamond",serif;font-size:17px}
+@media(prefers-reduced-motion:reduce){.marq div,.agt b i,.gates li.run i{animation:none}html{scroll-behavior:auto}}
+@media(max-width:1000px){.col{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}.desk,.mx,.bf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cats{grid-template-columns:minmax(0,1fr)}.cat{flex-direction:row}.cat .ph{aspect-ratio:auto;width:40%;border-bottom:0;border-right:1px solid var(--line)}.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-inline-start:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}.head,.model,.contact .wrap{grid-template-columns:minmax(0,1fr)}.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.rmap,.kb{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}.rmap>*,.kb>*{scroll-snap-align:start}nav ul{display:none}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.art{min-height:380px;border-left:0;border-top:1px solid var(--line)}.col{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{flex-direction:column}.cat .ph{width:auto;height:220px;border-right:0;border-bottom:1px solid var(--line)}.ag{grid-template-columns:minmax(0,1fr)}.c2{display:none}.chip{max-width:190px;font-size:12.5px;padding:8px 11px}.pil div{min-height:140px}.pil b{font-size:17px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 9 L13 3 L24 9 Z" fill="currentColor"/><rect x="3" y="10" width="20" height="2" fill="currentColor"/><g fill="currentColor"><rect x="5" y="13" width="2.4" height="8"/><rect x="11.8" y="13" width="2.4" height="8"/><rect x="18.6" y="13" width="2.4" height="8"/></g><rect x="2" y="22" width="22" height="2" fill="currentColor"/></svg>Kairos Brands</a>
+    <ul>
+      <li><a href="#system">The system</a></li>
+      <li><a href="#path">The path</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#company">Company</a></li>
+      <li><a href="#careers">Careers</a></li>
+    </ul>
+    <a class="btn solid sm" href="#contact">Partner with us</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="copy">
+    <p class="def"><b>Kairos</b> (καιρός): the right moment. The opening you act on before anyone else sees it.</p>
+    <h1>We build brands for the right moment.</h1>
+    <p class="lead">Kairos Brands is the parent company behind a portfolio of consumer brands in supplements, beauty and retail. Every brand stands on the same foundation: deep customer research, a disciplined creative studio, AI agents and a media desk that reads every dollar.</p>
+    <div class="btns">
+      <a class="btn solid" href="#system">Enter the system</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#fbfbf9"/><stop offset=".62" stop-color="#f1f0ec"/><stop offset="1" stop-color="#d9d7cf"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f7f6f1"/><stop offset="1" stop-color="#e4e2da"/></radialGradient>
+      </defs>
+      <circle cx="300" cy="215" r="170" fill="url(#sun)"/>
+      <circle cx="300" cy="215" r="170" fill="none" stroke="#151617" stroke-width=".8" opacity=".25"/>
+      <circle cx="300" cy="215" r="186" fill="none" stroke="#151617" stroke-width=".6" opacity=".15" stroke-dasharray="2 6"/>
+      <rect x="-1000" y="478" width="2600" height="200" fill="#d6d4cc"/>
+      <path d="M96 196 L300 120 L504 196 Z" fill="#f6f6f3" stroke="#151617" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M128 188 L300 132 L472 188 Z" fill="none" stroke="#151617" stroke-width=".9"/>
+      <circle cx="300" cy="168" r="9" fill="none" stroke="#5c6b45" stroke-width="1.4"/>
+      <rect x="92" y="196" width="416" height="16" fill="#f6f6f3" stroke="#151617" stroke-width="1.6"/>
+      <rect x="100" y="212" width="400" height="22" fill="#efeee9" stroke="#151617" stroke-width="1.2"/>
+      <defs><g id="tri" stroke="#151617" stroke-width="1" fill="none"><path d="M0 0 V22 M4 0 V22 M8 0 V22"/></g></defs>
+      <g transform="translate(116 212)"><use href="#tri"/></g><g transform="translate(182 212)"><use href="#tri"/></g><g transform="translate(248 212)"><use href="#tri"/></g><g transform="translate(314 212)"><use href="#tri"/></g><g transform="translate(380 212)"><use href="#tri"/></g><g transform="translate(446 212)"><use href="#tri"/></g>
+      <rect x="96" y="234" width="408" height="7" fill="#f6f6f3" stroke="#151617" stroke-width="1.2"/>
+      <defs><g id="c">
+        <rect x="-21" y="0" width="42" height="7" fill="#f6f6f3" stroke="#151617" stroke-width="1.2"/>
+        <path d="M-17 7 Q0 15 17 7 Z" fill="#efeee9" stroke="#151617" stroke-width="1"/>
+        <path d="M-15 12 L-13 224 L13 224 L15 12 Z" fill="url(#col)" stroke="#151617" stroke-width="1.3"/>
+        <g stroke="#151617" stroke-width=".7" opacity=".55"><path d="M-8 14 L-7 222M0 14 V222M8 14 L7 222"/></g>
+      </g></defs>
+      <use href="#c" x="132" y="241"/><use href="#c" x="199" y="241"/><use href="#c" x="266" y="241"/><use href="#c" x="334" y="241"/><use href="#c" x="401" y="241"/><use href="#c" x="468" y="241"/>
+      <rect x="88" y="465" width="424" height="8" fill="#f6f6f3" stroke="#151617" stroke-width="1.3"/>
+      <rect x="76" y="473" width="448" height="9" fill="#efeee9" stroke="#151617" stroke-width="1.3"/>
+      <rect x="62" y="482" width="476" height="10" fill="#e6e5df" stroke="#151617" stroke-width="1.3"/>
+    </svg>
+    <div class="chip c1"><b>Brief cleared</b><span class="ok">Every gate passed</span><br>Moved to the production board</div>
+    <div class="chip c2"><b>Concept holding</b>Cost per new customer, 14 days
+      <svg class="spark" viewBox="0 0 150 30" aria-hidden="true"><polyline points="0,6 18,9 36,8 54,13 72,12 90,17 108,18 126,21 150,22" fill="none" stroke="#4d5b38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="figs" aria-label="At a glance">
+  <div class="wrap">
+    <div class="fig"><b>50+</b><span>people across our companies and distribution</span></div>
+    <div class="fig"><b>III</b><span>categories: supplements, beauty, retail</span></div>
+    <div class="fig"><b>VI</b><span>connected systems, research to scale</span></div>
+    <div class="fig"><b>US</b><span>built for American customers</span></div>
+  </div>
+</section>
+
+<section class="band sys" id="system">
+  <div class="wrap">
+    <div class="head">
+      <h2>The Kairos operating system</h2>
+      <p>Six engines run behind every brand we build. Join us and they run behind yours. Click each one to try it live.</p>
+    </div>
+    <div class="meander" aria-hidden="true"></div>
+    <div class="col" role="tablist" aria-label="Systems" id="tiles"></div>
+    <div class="stage">
+      <div class="bar"><b id="stTitle"></b><span id="stTag"></span></div>
+      <div class="pane" id="pane" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="path">
+  <div class="wrap">
+    <div class="head">
+      <h2>The path every brand walks</h2>
+      <p>Nothing launches without research behind it. Nothing scales without the numbers to carry it. Click a step to open the system that runs it.</p>
+    </div>
+    <div class="flow" id="flowRow"></div>
+  </div>
+</section>
+
+<div class="meander" aria-hidden="true" style="margin:0 max(5vw,16px)"></div>
+
+<section class="band" id="collection">
+  <div class="wrap">
+    <div class="head">
+      <h2>The collection</h2>
+      <p>We build in three categories. Each brand keeps its own name, look and customers, and stands on the same foundation from day one.</p>
+    </div>
+    <div class="cats">
+      <article class="cat">
+        <div class="ph p1"><svg viewBox="0 0 120 160" aria-hidden="true"><defs><clipPath id="amB"><path d="M48 38 C20 50 18 100 46 132 L52 146 L68 146 L74 132 C102 100 100 50 72 38 Z"/></clipPath></defs><g fill="none" stroke="#151617" stroke-width="1.6" stroke-linejoin="round"><rect x="43" y="8" width="34" height="6" rx="1" fill="#f6f6f3"/><path d="M48 14 V38 M72 14 V38"/><path d="M48 38 C20 50 18 100 46 132 L52 146 L68 146 L74 132 C102 100 100 50 72 38 Z" fill="#f6f6f3"/><path d="M48 22 C33 22 31 40 41 47 M72 22 C87 22 89 40 79 47"/><rect x="45" y="146" width="30" height="6" fill="#f6f6f3"/></g><g clip-path="url(#amB)" stroke="#151617" fill="none"><path d="M10 66 H110 M10 72 H110 M10 98 H110 M10 104 H110" stroke-width="1"/><path d="M14 92 V78 H24 V88 H19 V83 M30 92 V78 H40 V88 H35 V83 M46 92 V78 H56 V88 H51 V83 M62 92 V78 H72 V88 H67 V83 M78 92 V78 H88 V88 H83 V83 M94 92 V78 H104 V88 H99 V83" stroke-width="1.1"/><path d="M60 40 L100 40 L100 140" stroke-width="22" stroke="#151617" opacity=".06"/></g></svg></div>
+        <div class="tx"><h3>Supplements</h3><p>Daily health products built around one clear problem and one clear promise.</p><div class="row"><b>Capsules, powders, gummies</b><span class="soft">I</span></div></div>
+      </article>
+      <article class="cat">
+        <div class="ph p2"><svg viewBox="0 0 120 160" aria-hidden="true"><defs><clipPath id="lkB"><path d="M56 42 C42 45 40 52 41 60 L45 138 L75 138 L79 60 C80 52 78 45 64 42 Z"/></clipPath></defs><g fill="none" stroke="#151617" stroke-width="1.6" stroke-linejoin="round"><path d="M49 8 H71 L65 20 H55 Z" fill="#f6f6f3"/><path d="M56 20 V42 M64 20 V42"/><path d="M56 42 C42 45 40 52 41 60 L45 138 L75 138 L79 60 C80 52 78 45 64 42 Z" fill="#f6f6f3"/><path d="M64 26 C79 26 82 42 77 50"/><path d="M47 138 H73 L71 150 H49 Z" fill="#f6f6f3"/></g><g clip-path="url(#lkB)" fill="none" stroke="#151617"><path d="M30 64 H90 M30 69 H90 M30 118 H90" stroke-width="1"/><path d="M60 76 C52 86 52 100 60 110 C68 100 68 86 60 76 Z M60 82 V106" stroke-width="1.1"/><path d="M50 92 C45 88 44 82 47 78 M70 92 C75 88 76 82 73 78" stroke-width="1"/><path d="M66 44 L84 60 L80 140" stroke-width="18" opacity=".06"/></g></svg></div>
+        <div class="tx"><h3>Beauty</h3><p>Skin and personal care with results people can see, sold on what they do.</p><div class="row"><b>Creams, serums, care</b><span class="soft">II</span></div></div>
+      </article>
+      <article class="cat">
+        <div class="ph p3"><svg viewBox="0 0 140 150" aria-hidden="true"><g fill="none" stroke="#ecebe6" stroke-width="1.6" stroke-linejoin="round"><path d="M22 46 L74 28 L118 46 L66 64 Z" fill="#1e201e"/><path d="M22 46 L66 64 L66 132 L22 114 Z" fill="#1a1c1a"/><path d="M66 64 L118 46 L118 114 L66 132 Z" fill="#232522"/><path d="M48 37 L92 55 L92 121" stroke="#b9c79a"/><path d="M44 55 L44 123" opacity=".5"/><path d="M78 92 L106 82 M78 100 L100 92" opacity=".6"/></g><g stroke="#ecebe6" stroke-width=".6" opacity=".25"><path d="M70 70 L114 54 M70 78 L114 62 M70 86 L114 70 M70 94 L114 78 M70 102 L114 86 M70 110 L114 94 M70 118 L114 102"/></g></svg></div>
+        <div class="tx"><h3>Retail products</h3><p>Everyday goods that fix a real problem, sourced, branded and brought to market fast.</p><div class="row"><b>Home, personal, lifestyle</b><span class="soft">III</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="company" style="background:var(--panel)">
+  <div class="wrap model">
+    <div class="txt">
+      <h2>Built on pillars, made to scale</h2>
+      <p>Kairos Brands sits above our operating companies and gives every brand the same foundation: research, creative, media, product, distribution and customer care.</p>
+      <p>A brand that joins us inherits the whole temple at once: a research bank, a creative team briefing every week, agents that never sleep and a desk that reads every ad every day. What one brand learns makes every other brand stronger.</p>
+    </div>
+    <div class="temple2" aria-label="Company structure">
+      <svg class="ped" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 L50 0 L100 10 Z" fill="currentColor"/></svg>
+      <div class="ent">Kairos Brands</div>
+      <div class="pil"><div><b>Brands</b><small>operating companies</small></div><div><b>Engine</b><small>research, creative, AI, media</small></div><div><b>Distribution</b><small>fulfilment and care</small></div></div>
+      <div class="stb"></div><div class="stb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="careers">
+  <div class="wrap">
+    <div class="head">
+      <h2>Who we are looking for</h2>
+      <p>We hire people who think like direct-response marketers and work like engineers. You get our research bank, our AI agents and a desk that reads every ad, so you can spend your time on the work that moves a brand.</p>
+    </div>
+    <div class="ladder" aria-label="Creative strategist levels">
+      <article class="lv"><em>I</em><h3>Junior strategist</h3><p>You learn the system from the inside and ship briefs under a lead.</p>
+        <ul><li>Mines reviews, forums and comments for the customer's own words</li><li>Writes hooks and ports proven ad structures to new buyers</li><li>Knows the classics: awareness levels, desire, belief</li></ul>
+        <span class="yrs">0 to 2 years. Often grows from copywriting or editing.</span></article>
+      <article class="lv"><em>II</em><h3>Creative strategist</h3><p>You own concepts end to end, from research to the read.</p>
+        <ul><li>Research first: market, buyer, desire, then the ad</li><li>Explains why an ad won in terms of the customer, not the format</li><li>Judges ads by cost per new customer against target</li><li>Has ads that spent real money and held</li></ul>
+        <span class="yrs">2+ years in direct-response creative for DTC.</span></article>
+      <article class="lv"><em>III</em><h3>Lead strategist</h3><p>You run a brand's whole creative engine and the people in it.</p>
+        <ul><li>Has scaled concepts at high daily spend</li><li>Fluent in funnel economics: order value, lifetime value, margin</li><li>Builds AI systems and tools that make the team faster</li><li>Trains and reviews other strategists</li></ul>
+        <span class="yrs">Proven scale on one brand, plus team leadership.</span></article>
+    </div>
+    <div class="roles">
+      <article class="lv"><em>Also hiring</em><h3>Video editor</h3><p>You turn briefs into ads people stop for.</p>
+        <ul><li>Every shot carries the feeling of its line, not just the words</li><li>Works across AI UGC, animation, B-roll and story formats</li><li>Comfortable with AI video, image and voice tools</li><li>Fast on re-cuts when the data says so</li></ul></article>
+      <article class="lv"><em>Also hiring</em><h3>CRO specialist</h3><p>You make sure the click becomes a customer.</p>
+        <ul><li>Builds and tests product pages mobile-first</li><li>Reads the funnel: add-to-cart, checkout, purchase</li><li>Runs clean tests on offers, pages and checkout trust</li><li>At home in Shopify and page builders</li></ul></article>
+    </div>
+    <div class="look">
+      <div><h3>What we look for in everyone</h3>
+        <div class="apply"><a class="btn solid" href="mailto:kyle@kairosbrands.org?subject=Application">Apply now</a><span>Email kyle@kairosbrands.org with the role, your best work and a short video walking through why it worked.</span></div></div>
+      <ol>
+        <li><div><b>Research before creative</b><span>You start with the customer, not a swipe file.</span></div></li>
+        <li><div><b>The why, not just the what</b><span>You can say why something worked, in the customer's terms.</span></div></li>
+        <li><div><b>Numbers you own</b><span>Cost per customer, spend, results you can stand behind.</span></div></li>
+        <li><div><b>Depth over volume</b><span>One brand done deeply beats ten brands done thinly.</span></div></li>
+        <li><div><b>AI-native</b><span>You use AI every day and you build with it.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="band contact" id="contact">
+  <div class="meander" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h2>Build the next one with us</h2>
+      <p>Brand owners, suppliers, platforms and talent: if you want to stand on a foundation built to scale, we want to hear from you.</p>
+    </div>
+    <dl class="cbox">
+      <div><dt>Company</dt><dd>Kairos Brands</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:kyle@kairosbrands.org">kyle@kairosbrands.org</a></dd></div>
+      <div><dt>Website</dt><dd>kairosbrands.org</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Kairos Brands. All rights reserved.</span><i>Act in the right moment.</i></div></footer>
+
+<script>{
+const $=id=>document.getElementById(id);
+$('yr').textContent=String(new Date().getFullYear());
+const mqW=['Supplements','Beauty','Retail','Customer research','Creative studio','AI agents','Media desk','Distribution','Built in America'];
+$('mq').innerHTML=[...mqW,...mqW].map(w=>`<span>${w}</span>`).join('');
+/* example data, reshuffled on every visit */
+let seed=(Date.now()%2147483646)+1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[Math.floor(rnd()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MK=[['Sleep support','Supplements'],['Gut health','Supplements'],['Daily energy','Supplements'],['Hydration','Supplements'],['Hair care','Beauty'],['Dry skin','Beauty'],['Lip care','Beauty'],['Pet care','Retail'],['Home cleaning','Retail'],['Kitchen tools','Retail'],['Travel gear','Retail']];
+const BY=['Busy parents','Retirees','Gym regulars','Remote workers','Night-shift workers','New homeowners','Dog owners','College students','Frequent travelers','First-time buyers','Weekend hikers'];
+const DS=['Save time','Feel rested','Look fresh','Less mess','Peace of mind','More energy','Feel confident','A simple routine','Better value','A natural option','Something that lasts'];
+const QT=['I\'ve tried three of these and nothing stuck.','I just want something that works without a ten-step routine.','Is there anything that actually does what it says on the box?','A friend swore by one, so I\'m finally looking.','I stopped trusting the big brands years ago.','I don\'t have time to research this, just tell me what works.','Every review says something different. Who do I believe?','I\'d pay more if I knew it would actually last.'];
+const SRC=['forum thread','product review','video comment','community post','search query'];
+const S=[
+ {id:'research',gl:'I',name:'Research engine',tag:'Customer research',line:'We learn every market in the customer\'s own words.',gives:'A brand gets a living research bank: who buys, why they buy and the exact words they use.'},
+ {id:'matrix',gl:'II',name:'Concept matrix',tag:'Testing map',line:'Every buyer crossed with every desire, tested in order.',gives:'A brand gets a clear testing map, so no budget is spent guessing what to try next.'},
+ {id:'brief',gl:'III',name:'Brief studio',tag:'Quality gates',line:'Every ad brief passes a checklist before it is made.',gives:'A brand gets ads built on proven structures, checked by AI reviewers before a dollar is spent.'},
+ {id:'pipeline',gl:'IV',name:'Production board',tag:'Pipeline',line:'Idea to live ad, tracked card by card.',gives:'A brand gets a steady flow of new ads every week, each tracked from idea to results.'},
+ {id:'agents',gl:'V',name:'Agent floor',tag:'AI workforce',line:'Specialist AI agents working around the clock.',gives:'A brand gets AI agents researching, reviewing and reporting day and night, with people making the calls.'},
+ {id:'desk',gl:'VI',name:'Media desk',tag:'Ad account data',line:'Every ad read daily by its role and cost.',gives:'A brand gets every ad read every day, so winners scale fast and losers are cut early.'}
+];
+let cur='research';
+$('tiles').innerHTML=S.map(s=>`<button class="tile" role="tab" id="t-${s.id}" data-id="${s.id}" aria-selected="false"><span class="gl" aria-hidden="true">${s.gl}</span><h3>${s.name}</h3><small>${s.line}</small></button>`).join('');
+const gives=s=>`<p class="gives"><b>What it gives a brand:</b> ${s.gives}</p>`;
+/* research */
+const R=shuf(MK).slice(0,4).map(m=>({n:m[0],c:m[1],av:shuf(BY).slice(0,ri(2,3)).map(b=>({n:b,d:shuf(DS).slice(0,ri(2,3)).map(d=>({n:d,q:shuf(QT).slice(0,ri(1,2)),notes:ri(180,2400)}))}))}));
+let rM=0,rA=0,rD=0;
+function research(){
+ const m=R[rM],a=m.av[rA]||m.av[0],d=a.d[rD]||a.d[0];
+ return `<p class="sub">We map each market from the top down: who buys, what they want and what they say when nobody is selling to them. Click through a path.</p>
+ <div class="rmap">
+  <div class="rcol"><h5>Market</h5>${R.map((k,i)=>`<button class="nd${i===rM?' on':''}" data-r="m" data-v="${i}">${k.n}<small>${k.c}</small></button>`).join('')}</div>
+  <div class="rcol"><h5>Buyer</h5>${m.av.map((k,i)=>`<button class="nd${i===rA?' on':''}" data-r="a" data-v="${i}">${k.n}<small>${k.d.length} desires mapped</small></button>`).join('')}</div>
+  <div class="rcol"><h5>Desire</h5>${a.d.map((k,i)=>`<button class="nd${i===rD?' on':''}" data-r="d" data-v="${i}">${k.n}<small>${k.notes.toLocaleString()} customer notes</small></button>`).join('')}</div>
+  <div class="rcol"><h5>What customers say</h5>${d.q.map(t=>`<div class="quote">“${t}”<small>${pick(SRC)} · ${a.n}</small></div>`).join('')}<div class="quote">Becomes hook ideas, beliefs to build on and the next brief.<small>Next: concept matrix</small></div></div>
+ </div>${gives(S[0])}<p class="sample">Example data. Changes on every visit.</p>`;
+}
+/* matrix */
+const ST=['Not tested','Testing','Early signal','Strong signal','Paused'],CL=['k0','k1','k2','k3','k4'];
+const MB=shuf(BY).slice(0,6),MD=shuf(DS).slice(0,6);
+const MX=MB.map(()=>MD.map(()=>{const r=rnd();return r<.38?0:r<.62?1:r<.8?2:r<.88?3:4}));
+let mSel=[ri(0,5),ri(0,5)];
+function matrix(){
+ const [i,j]=mSel,v=MX[i][j];
+ return `<p class="sub">Every buyer crossed with every desire. Each cell is a possible ad concept with its own test record. Click a cell to see where it stands.</p>
+ <div class="mx"><div><div class="scroll"><table class="grid"><thead><tr><th></th>${MD.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>
+ ${MB.map((b,r)=>`<tr><th>${b}</th>${MD.map((d,c)=>`<td><button class="${CL[MX[r][c]]}${r===i&&c===j?' on':''}" data-mx="${r},${c}" aria-label="${b}, ${d}: ${ST[MX[r][c]]}"></button></td>`).join('')}</tr>`).join('')}
+ </tbody></table></div><div class="legend">${ST.map((s,k)=>`<span><i class="${CL[k]}"></i>${s}</span>`).join('')}</div></div>
+ <div class="card"><div class="t">${MB[i]} × ${MD[j]}</div><dl>
+ <dt>Status</dt><dd>${ST[v]}</dd><dt>Test type</dt><dd>${['New concept','Testing hooks','More hooks','Add a new layer','On hold'][v]}</dd>
+ <dt>Hooks</dt><dd>${[0,ri(3,5),ri(4,6),ri(5,8),ri(2,4)][v]||'Not written yet'}</dd>
+ <dt>Next move</dt><dd>${['Research it first','Wait for more data','Write a new round of hooks','Hand to the media desk to scale','Try a different angle'][v]}</dd></dl></div></div>
+ ${gives(S[1])}<p class="sample">Example data. Changes on every visit.</p>`;
+}
+/* brief */
+const G=[['Research behind every choice','buyer, belief, structure and format each have a source'],['Built on a proven structure','the body follows an ad that already worked'],['Every hook reads into the full ad','one voice, one viewer, no confusing jumps'],['Independent AI review','a second agent that never wrote it signs off'],['Test record written','what it tests, what stays fixed, what it builds on'],['Synced to the production board','one name from brief to ad account']];
+const BM=pick(MK)[0],BB=pick(BY),BD=pick(DS);
+let gN=0,gT=null;
+function brief(){
+ return `<p class="sub">No brief reaches an editor until it clears every gate. Run the check on an example brief.</p>
+ <div class="bf"><div class="doc"><h6>Ad set</h6><div class="nm">${BM} · ${BB} · Story</div>
+ <h6>What it tests</h6><p>${ri(3,6)} different hooks on one fixed body, all aimed at “${BD.toLowerCase()}”.</p>
+ <h6>Hook 1</h6><p>You've tried everything on the shelf. Here's why none of it stuck.</p>
+ <h6>Body</h6><p>Follows the structure of a proven ad from our library, rewritten line by line for this buyer and product.</p>
+ <h6>Hypothesis</h6><p>If we open on the moment they gave up, ${BB.toLowerCase()} stop scrolling and watch past three seconds.</p></div>
+ <div><ul class="gates">${G.map((g,k)=>`<li class="${k<gN?'ok':k===gN&&gT?'run':''}"><i>${k<gN?'✓':''}</i><div>${g[0]}<small>${g[1]}</small></div></li>`).join('')}</ul>
+ <div class="ctl" style="margin-top:14px"><button class="cbtn go" id="runG">${gN>=G.length?'Run again':'Run the gates'}</button></div>
+ <div class="verdict">${gN>=G.length?'Cleared. The brief is on the production board.':''}</div></div></div>${gives(S[2])}`;
+}
+function runGates(){clearInterval(gT);gN=0;gT=1;draw();gT=setInterval(()=>{gN++;if(gN>=G.length){clearInterval(gT);gT=null}draw()},600)}
+/* pipeline */
+const COLS=['Idea','Brief','In edit','Live','Scaling'];
+const K=Array.from({length:ri(8,11)},()=>[pick(MK)[0],pick(BY)+' · '+pick(DS).toLowerCase(),Math.min(4,Math.floor(rnd()*rnd()*6))]);
+function pipeline(){
+ return `<p class="sub">Every concept is one card from idea to scale, with its brief, editor and results attached. Click a card to move it forward.</p>
+ <div class="kb">${COLS.map((c,ci)=>{const cards=K.map((k,ki)=>[k,ki]).filter(x=>x[0][2]===ci);return `<div class="kc"><h5>${c}<b>${cards.length}</b></h5>${cards.map(([k,ki])=>`<button class="kt" data-k="${ki}"><b>${k[0]}</b><small>${k[1]}</small><span class="tg">${['Queued','Gates passed','Editing','Reading results','Scaling'][ci]}</span></button>`).join('')}</div>`}).join('')}</div>
+ ${gives(S[3])}<p class="sample">Example data. Changes on every visit.</p>`;
+}
+/* agents */
+const A=[['Research agent','Reading customer conversations',['collected '+ri(200,900)+' new customer notes','tagged '+ri(20,60)+' beliefs and failed fixes','flagged '+ri(2,9)+' phrases for new hooks']],['Strategy agent','Ranking next week\'s tests',['ranked '+ri(10,30)+' open concepts by cost to test','matched '+ri(2,7)+' proven structures to new buyers','drafted the weekly test plan']],['Copy reviewer','Reading hooks into full ads',['read '+ri(10,30)+' hooks into their full ads','sent '+ri(1,4)+' back with notes','passed the rest to the brief']],['Editor assistant','Shot plans for open briefs',['planned every shot line by line','matched visuals to each feeling','queued pilot cuts for review']],['Media analyst','Next run at 9:00 am',['last run: read every ad by its role','sent the morning report','next run scheduled']],['Final judge','Last check on open briefs',['checked gates on '+ri(2,5)+' briefs','returned '+ri(0,2)+' with fixes','approved the rest']]].map(a=>[a[0],a[1],a[0]==='Media analyst'?0:ri(35,95),a[2]]);
+let aSel=0;
+function agents(){
+ const a=A[aSel];
+ return `<p class="sub">Specialist AI agents work every step of the loop, each with one job and a strict checklist. People make the calls that matter. Click an agent to see what it did today.</p>
+ <div class="ag">${A.map((x,k)=>`<button class="agt${k===aSel?' on':''}" data-a="${k}"><b><i class="${x[2]?'':'idle'}"></i>${x[0]}</b><small>${x[1]}</small><div class="meter"><i style="width:${x[2]}%"></i></div></button>`).join('')}</div>
+ <div class="log" aria-live="polite">${a[3].map(l=>`<div><span>${a[0].toLowerCase().replace(/ /g,'-')} ›</span> ${l}</div>`).join('')}</div>
+ ${gives(S[4])}<p class="sample">Example activity.</p>`;
+}
+/* desk */
+let win='7d',dSel=-1;const DD={};
+function deskData(){if(DD[win])return DD[win];const used=new Set();return DD[win]=Array.from({length:22},()=>{let n;do{n=ri(10,99)}while(used.has(n));used.add(n);return{n:'Concept '+n,role:pick(['TOF','TOF','MOF','BOF']),spend:Math.round(150+rnd()**1.6*4200),cpa:Math.round(38+rnd()*95),hook:ri(16,40)}})}
+function desk(){
+ const d=deskData(),tot=d.reduce((a,b)=>a+b.spend,0),hold=d.filter(x=>x.cpa<=90&&x.spend>1000).length;
+ const top=[...d].sort((a,b)=>b.hook-a.hook).slice(0,5);
+ return `<p class="sub">Every ad is judged by its job in the funnel over 3, 7 and 14 days, by what it costs to win a new customer. Switch the window and click a dot.</p>
+ <div class="ctl">${['3d','7d','14d'].map(w=>`<button class="cbtn" data-w="${w}" aria-pressed="${w===win}">${w.replace('d',' days')}</button>`).join('')}</div>
+ <div class="desk"><div><div class="chart"><svg id="sc" role="img" aria-label="Spend versus cost per new customer by concept"></svg></div><div class="read" id="rd">Dots under the line are inside the target range. Spend and time decide what scales.</div></div>
+ <div><div class="kpis"><div><b>$${(tot/1000).toFixed(1)}k</b><span>spend in window</span></div><div><b>${hold}</b><span>holding at target</span></div><div><b>${d.length}</b><span>concepts live</span></div></div>
+ <h5 style="margin:0 0 10px;font:600 13px Inter,sans-serif;color:var(--csoft)">Top hook rates</h5>${top.map(x=>`<div class="hb"><span>${x.n}</span><div class="b"><i style="width:${x.hook*2.2}%"></i></div><span>${x.hook}%</span></div>`).join('')}
+ <div class="legend"><span><i style="background:#b9c79a"></i>New buyers</span><span><i style="background:#6f7f55"></i>Warm</span><span><i style="background:#d8d4c6"></i>Returning</span></div></div></div>
+ ${gives(S[5])}<p class="sample">Example data, not our account figures.</p>`;
+}
+const roleC={TOF:'#b9c79a',MOF:'#6f7f55',BOF:'#d8d4c6'};
+function drawDesk(){
+ const s=$('sc');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const d=deskData(),L=W<520?36:48,B=34,T=20,Rp=16,mx=4500,my=140;
+ const x=v=>L+v/mx*(W-L-Rp),y=v=>T+(1-v/my)*(H-T-B);
+ let g='';[0,1000,2000,3000,4000].forEach(v=>{g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="#222520"/><text x="${x(v)}" y="${H-12}" fill="#9c9e97" font-size="11" text-anchor="middle">${v?'$'+v/1000+'k':'$0'}</text>`});
+ [40,80,120].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(v)}" y2="${y(v)}" stroke="#222520"/><text x="${L-8}" y="${y(v)+4}" fill="#9c9e97" font-size="11" text-anchor="end">$${v}</text>`});
+ g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(90)}" y2="${y(90)}" stroke="#ecebe6" stroke-dasharray="4 5" opacity=".5"/><text x="${W-Rp}" y="${y(90)-6}" fill="#ecebe6" opacity=".7" font-size="11" text-anchor="end">target range</text>`;
+ g+=d.map((p,i)=>`<circle cx="${x(p.spend)}" cy="${y(p.cpa)}" r="${i===dSel?9:6.5}" fill="${roleC[p.role]}" stroke="${i===dSel?'#fff':'#141614'}" stroke-width="2" data-p="${i}" style="cursor:pointer"><title>${p.n}</title></circle>`).join('');
+ if(W>=520)g+=`<text x="${L}" y="${T-6}" fill="#9c9e97" font-size="11">Cost per new customer</text>`;
+ s.innerHTML=g;
+}
+const deskRO=new ResizeObserver(drawDesk);
+const views={research,matrix,brief,pipeline,agents,desk};
+function draw(){
+ const s=S.find(x=>x.id===cur);
+ $('stTitle').textContent=s.gl+' · '+s.name;$('stTag').textContent=s.tag+' · live demo';
+ document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.id===cur)));
+ document.querySelectorAll('.fs').forEach(f=>f.classList.toggle('on',f.dataset.s===cur));
+ $('pane').innerHTML=views[cur]();
+ deskRO.disconnect();const sc=$('sc');if(sc){deskRO.observe(sc);drawDesk()}
+}
+function open(id,scroll){if(id!=='brief'){clearInterval(gT);gT=null}cur=id;draw();if(scroll)$('system').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(t.dataset.id)});
+$('tiles').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const i=S.findIndex(x=>x.id===cur),n=S[(i+(e.key==='ArrowRight'?1:S.length-1))%S.length];open(n.id);$('t-'+n.id).focus()});
+$('pane').addEventListener('click',e=>{
+ const b=e.target.closest('button,circle');if(!b)return;
+ if(b.dataset.r){const v=+b.dataset.v;if(b.dataset.r==='m'){rM=v;rA=0;rD=0}else if(b.dataset.r==='a'){rA=v;rD=0}else rD=v;draw()}
+ else if(b.dataset.mx){mSel=b.dataset.mx.split(',').map(Number);draw()}
+ else if(b.id==='runG')runGates();
+ else if(b.dataset.k){const k=K[+b.dataset.k];k[2]=(k[2]+1)%COLS.length;draw()}
+ else if(b.dataset.a){aSel=+b.dataset.a;draw()}
+ else if(b.dataset.w){win=b.dataset.w;dSel=-1;draw()}
+ else if(b.dataset.p){dSel=+b.dataset.p;const p=deskData()[dSel];drawDesk();$('rd').textContent=`${p.n}: ${p.role==='TOF'?'reaching new buyers':p.role==='MOF'?'warming people who know us':'closing returning visitors'}, $${p.spend.toLocaleString()} spent at $${p.cpa} per new customer. ${p.cpa<=90?(p.spend>1000?'Holding in range: a candidate to scale.':'In range on light spend: needs more data.'):'Above range: new hooks, or cut it.'}`}
+});
+const F=[['I','Research','Map the market in the buyer\'s own words.','research'],['II','Ideate','Cross buyers with desires to find openings.','matrix'],['III','Brief','Write on a proven structure, then pass the gates.','brief'],['IV','Produce','Editors and agents turn briefs into ads.','pipeline'],['V','Launch','One concept per test, many hooks per concept.','pipeline'],['VI','Read','Judge every ad by its role over 3, 7, 14 days.','desk'],['VII','Scale','What holds gets scaled; agents queue the next round.','agents']];
+$('flowRow').innerHTML=F.map(f=>`<button class="fs" data-s="${f[3]}"><em>${f[0]}</em><b>${f[1]}</b><span>${f[2]}</span></button>`).join('');
+$('flowRow').addEventListener('click',e=>{const f=e.target.closest('.fs');if(f)open(f.dataset.s,true)});
+draw();
+}</script>
+</body>
+</html>
