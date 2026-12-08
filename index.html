@@ -125,7 +125,7 @@ table.grid{border-collapse:separate;border-spacing:5px;width:100%;min-width:460p
 .gates li.run i{border-color:var(--laul);border-top-color:transparent;animation:spin .8s linear infinite}
 .gates li small{display:block;color:var(--csoft);font-size:12.5px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.verdict{margin-top:14px;font-weight:600;min-height:24px}.gives{margin-top:18px;padding:12px 16px;border-left:2px solid var(--laul);background:#141614;font-size:15px;color:var(--cink)}.gives b{color:var(--laul);font-weight:600}
+.verdict{margin-top:14px;font-weight:600;min-height:24px}.exm{display:inline-block;margin:0 0 12px;font-size:12.5px;color:var(--laul);border:1px solid var(--obsl);border-radius:2px;padding:3px 10px}.gives{margin-top:18px;padding:12px 16px;border-left:2px solid var(--laul);background:#141614;font-size:15px;color:var(--cink)}.gives b{color:var(--laul);font-weight:600}
 /* pipeline */
 .kb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .kc{background:#141614;border-radius:3px;padding:10px;min-height:260px}
@@ -422,13 +422,9 @@ $('yr').textContent=String(new Date().getFullYear());
 const mqW=['Supplements','Beauty','Retail','Customer research','Creative studio','AI agents','Media desk','Distribution','Built in America'];
 $('mq').innerHTML=[...mqW,...mqW].map(w=>`<span>${w}</span>`).join('');
 /* example data, reshuffled on every visit */
-let seed=(Date.now()%2147483646)+1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let seed=20261207;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[Math.floor(rnd()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const MK=[['Sleep support','Supplements'],['Gut health','Supplements'],['Daily energy','Supplements'],['Hydration','Supplements'],['Hair care','Beauty'],['Dry skin','Beauty'],['Lip care','Beauty'],['Pet care','Retail'],['Home cleaning','Retail'],['Kitchen tools','Retail'],['Travel gear','Retail']];
-const BY=['Busy parents','Retirees','Gym regulars','Remote workers','Night-shift workers','New homeowners','Dog owners','College students','Frequent travelers','First-time buyers','Weekend hikers'];
-const DS=['Save time','Feel rested','Look fresh','Less mess','Peace of mind','More energy','Feel confident','A simple routine','Better value','A natural option','Something that lasts'];
-const QT=['I\'ve tried three of these and nothing stuck.','I just want something that works without a ten-step routine.','Is there anything that actually does what it says on the box?','A friend swore by one, so I\'m finally looking.','I stopped trusting the big brands years ago.','I don\'t have time to research this, just tell me what works.','Every review says something different. Who do I believe?','I\'d pay more if I knew it would actually last.'];
 const SRC=['forum thread','product review','video comment','community post','search query'];
 const S=[
  {id:'research',gl:'I',name:'Research engine',tag:'Customer research',line:'We learn every market in the customer\'s own words.',gives:'A brand gets a living research bank: who buys, why they buy and the exact words they use.'},
@@ -440,48 +436,62 @@ const S=[
 ];
 let cur='research';
 $('tiles').innerHTML=S.map(s=>`<button class="tile" role="tab" id="t-${s.id}" data-id="${s.id}" aria-selected="false"><span class="gl" aria-hidden="true">${s.gl}</span><h3>${s.name}</h3><small>${s.line}</small></button>`).join('');
-const gives=s=>`<p class="gives"><b>What it gives a brand:</b> ${s.gives}</p>`;
+const ex='<p class="exm">Example product: a magnesium supplement. Our own brands stay private.</p>';const gives=s=>`<p class="gives"><b>What it gives a brand:</b> ${s.gives}</p>`;
 /* research */
-const R=shuf(MK).slice(0,4).map(m=>({n:m[0],c:m[1],av:shuf(BY).slice(0,ri(2,3)).map(b=>({n:b,d:shuf(DS).slice(0,ri(2,3)).map(d=>({n:d,q:shuf(QT).slice(0,ri(1,2)),notes:ri(180,2400)}))}))}));
-let rM=0,rA=0,rD=0;
+const R=[
+ {n:'Sleep',c:'Can\'t fall or stay asleep',av:[
+  {n:'Shift workers',d:[{n:'Fall asleep fast',notes:1840,q:['My body is exhausted at 8am but my brain thinks it\'s noon.','I\'ve tried melatonin, it just gives me weird dreams.']},{n:'Wake up rested',notes:920,q:['Even when I get eight hours I wake up feeling hit by a truck.']}]},
+  {n:'New moms',d:[{n:'Sleep when the baby sleeps',notes:1310,q:['The baby finally sleeps and I just lie there wide awake.']}]},
+  {n:'Retirees',d:[{n:'Sleep through the night',notes:2210,q:['I\'m up at 3am every single night and can\'t get back down.','My doctor said sleeping pills, I said no thanks.']}]}]},
+ {n:'Stress',c:'Wired and tense all day',av:[
+  {n:'Busy professionals',d:[{n:'Switch off after work',notes:1570,q:['I get home and my shoulders are still up by my ears.']},{n:'Calm without feeling drowsy',notes:640,q:['I want to feel calm, not knocked out.']}]},
+  {n:'College students',d:[{n:'Calm before exams',notes:480,q:['My heart races every time I open my notes.']}]}]},
+ {n:'Muscle cramps',c:'Night cramps and tight muscles',av:[
+  {n:'Runners',d:[{n:'Train without cramps',notes:1120,q:['Mile 18 and my calf locks up every single time.']}]},
+  {n:'Adults 60+',d:[{n:'No more night cramps',notes:1960,q:['My foot cramps so hard at night I have to jump out of bed.','Bananas and pickle juice did nothing.']}]},
+  {n:'Pregnant women',d:[{n:'Comfortable nights',notes:730,q:['Third trimester leg cramps are no joke.']}]}]},
+ {n:'Restless legs',c:'Legs won\'t settle at night',av:[
+  {n:'Women 50+',d:[{n:'Legs that settle',notes:1390,q:['The second I lie down my legs feel like they need to move.']}]},
+  {n:'Long-haul drivers',d:[{n:'Rest on the road',notes:410,q:['After ten hours driving my legs won\'t stop twitching at night.']}]}]}
+];let rM=0,rA=0,rD=0;
 function research(){
  const m=R[rM],a=m.av[rA]||m.av[0],d=a.d[rD]||a.d[0];
- return `<p class="sub">We map each market from the top down: who buys, what they want and what they say when nobody is selling to them. Click through a path.</p>
+ return ex+`<p class="sub">We map each market from the top down: who buys, what they want and what they say when nobody is selling to them. Click through a path.</p>
  <div class="rmap">
   <div class="rcol"><h5>Market</h5>${R.map((k,i)=>`<button class="nd${i===rM?' on':''}" data-r="m" data-v="${i}">${k.n}<small>${k.c}</small></button>`).join('')}</div>
   <div class="rcol"><h5>Buyer</h5>${m.av.map((k,i)=>`<button class="nd${i===rA?' on':''}" data-r="a" data-v="${i}">${k.n}<small>${k.d.length} desires mapped</small></button>`).join('')}</div>
   <div class="rcol"><h5>Desire</h5>${a.d.map((k,i)=>`<button class="nd${i===rD?' on':''}" data-r="d" data-v="${i}">${k.n}<small>${k.notes.toLocaleString()} customer notes</small></button>`).join('')}</div>
-  <div class="rcol"><h5>What customers say</h5>${d.q.map(t=>`<div class="quote">“${t}”<small>${pick(SRC)} · ${a.n}</small></div>`).join('')}<div class="quote">Becomes hook ideas, beliefs to build on and the next brief.<small>Next: concept matrix</small></div></div>
- </div>${gives(S[0])}<p class="sample">Example data. Changes on every visit.</p>`;
+  <div class="rcol"><h5>What customers say</h5>${d.q.map((t,k)=>`<div class="quote">“${t}”<small>${SRC[(k+rM+rA)%SRC.length]} · ${a.n}</small></div>`).join('')}<div class="quote">Becomes hook ideas, beliefs to build on and the next brief.<small>Next: concept matrix</small></div></div>
+ </div>${gives(S[0])}<p class="sample">Example data.</p>`;
 }
 /* matrix */
 const ST=['Not tested','Testing','Early signal','Strong signal','Paused'],CL=['k0','k1','k2','k3','k4'];
-const MB=shuf(BY).slice(0,6),MD=shuf(DS).slice(0,6);
-const MX=MB.map(()=>MD.map(()=>{const r=rnd();return r<.38?0:r<.62?1:r<.8?2:r<.88?3:4}));
-let mSel=[ri(0,5),ri(0,5)];
+const MB=['Shift workers','New moms','Retirees','Busy pros','Runners','Women 50+'],MD=['Fall asleep fast','Stay asleep','Calm the mind','No cramps','Wake up rested','Natural fix'];
+const MX=MB.map((b,i)=>MD.map((d,j)=>[0,1,2,3,0,1,0,4,2,0,1,2][(i*5+j*7)%12]));
+let mSel=[0,1];
 function matrix(){
  const [i,j]=mSel,v=MX[i][j];
- return `<p class="sub">Every buyer crossed with every desire. Each cell is a possible ad concept with its own test record. Click a cell to see where it stands.</p>
+ return ex+`<p class="sub">Every buyer crossed with every desire. Each cell is a possible ad concept with its own test record. Click a cell to see where it stands.</p>
  <div class="mx"><div><div class="scroll"><table class="grid"><thead><tr><th></th>${MD.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>
  ${MB.map((b,r)=>`<tr><th>${b}</th>${MD.map((d,c)=>`<td><button class="${CL[MX[r][c]]}${r===i&&c===j?' on':''}" data-mx="${r},${c}" aria-label="${b}, ${d}: ${ST[MX[r][c]]}"></button></td>`).join('')}</tr>`).join('')}
  </tbody></table></div><div class="legend">${ST.map((s,k)=>`<span><i class="${CL[k]}"></i>${s}</span>`).join('')}</div></div>
  <div class="card"><div class="t">${MB[i]} × ${MD[j]}</div><dl>
  <dt>Status</dt><dd>${ST[v]}</dd><dt>Test type</dt><dd>${['New concept','Testing hooks','More hooks','Add a new layer','On hold'][v]}</dd>
- <dt>Hooks</dt><dd>${[0,ri(3,5),ri(4,6),ri(5,8),ri(2,4)][v]||'Not written yet'}</dd>
+ <dt>Hooks</dt><dd>${[0,4,5,8,3][v]||'Not written yet'}</dd>
  <dt>Next move</dt><dd>${['Research it first','Wait for more data','Write a new round of hooks','Hand to the media desk to scale','Try a different angle'][v]}</dd></dl></div></div>
- ${gives(S[1])}<p class="sample">Example data. Changes on every visit.</p>`;
+ ${gives(S[1])}<p class="sample">Example data.</p>`;
 }
 /* brief */
 const G=[['Research behind every choice','buyer, belief, structure and format each have a source'],['Built on a proven structure','the body follows an ad that already worked'],['Every hook reads into the full ad','one voice, one viewer, no confusing jumps'],['Independent AI review','a second agent that never wrote it signs off'],['Test record written','what it tests, what stays fixed, what it builds on'],['Synced to the production board','one name from brief to ad account']];
-const BM=pick(MK)[0],BB=pick(BY),BD=pick(DS);
+
 let gN=0,gT=null;
 function brief(){
- return `<p class="sub">No brief reaches an editor until it clears every gate. Run the check on an example brief.</p>
- <div class="bf"><div class="doc"><h6>Ad set</h6><div class="nm">${BM} · ${BB} · Story</div>
- <h6>What it tests</h6><p>${ri(3,6)} different hooks on one fixed body, all aimed at “${BD.toLowerCase()}”.</p>
- <h6>Hook 1</h6><p>You've tried everything on the shelf. Here's why none of it stuck.</p>
- <h6>Body</h6><p>Follows the structure of a proven ad from our library, rewritten line by line for this buyer and product.</p>
- <h6>Hypothesis</h6><p>If we open on the moment they gave up, ${BB.toLowerCase()} stop scrolling and watch past three seconds.</p></div>
+ return ex+`<p class="sub">No brief reaches an editor until it clears every gate. Run the check on an example brief.</p>
+ <div class="bf"><div class="doc"><h6>Ad set</h6><div class="nm">Sleep · Shift workers · Story</div>
+ <h6>What it tests</h6><p>Five different hooks on one fixed body, all aimed at “fall asleep fast”.</p>
+ <h6>Hook 1</h6><p>It's 8am, your shift just ended, and your brain thinks it's noon.</p>
+ <h6>Body</h6><p>Follows the structure of a proven ad from our library, rewritten line by line for shift workers and this product.</p>
+ <h6>Hypothesis</h6><p>If we open on the moment they lie awake after a night shift, shift workers stop scrolling and watch past three seconds.</p></div>
  <div><ul class="gates">${G.map((g,k)=>`<li class="${k<gN?'ok':k===gN&&gT?'run':''}"><i>${k<gN?'✓':''}</i><div>${g[0]}<small>${g[1]}</small></div></li>`).join('')}</ul>
  <div class="ctl" style="margin-top:14px"><button class="cbtn go" id="runG">${gN>=G.length?'Run again':'Run the gates'}</button></div>
  <div class="verdict">${gN>=G.length?'Cleared. The brief is on the production board.':''}</div></div></div>${gives(S[2])}`;
@@ -489,29 +499,29 @@ function brief(){
 function runGates(){clearInterval(gT);gN=0;gT=1;draw();gT=setInterval(()=>{gN++;if(gN>=G.length){clearInterval(gT);gT=null}draw()},600)}
 /* pipeline */
 const COLS=['Idea','Brief','In edit','Live','Scaling'];
-const K=Array.from({length:ri(8,11)},()=>[pick(MK)[0],pick(BY)+' · '+pick(DS).toLowerCase(),Math.min(4,Math.floor(rnd()*rnd()*6))]);
+const K=[['Sleep','Shift workers · brain won\'t switch off',0],['Sleep','New moms · baby sleeps, you don\'t',0],['Muscle cramps','Runners · the mile 18 cramp',1],['Stress','Busy pros · shoulders by your ears',1],['Sleep','Retirees · the 3am wake-up',2],['Restless legs','Women 50+ · legs won\'t settle',2],['Muscle cramps','Adults 60+ · night foot cramps',3],['Stress','Students · exam nerves',3],['Sleep','Shift workers · melatonin didn\'t work',4]];
 function pipeline(){
- return `<p class="sub">Every concept is one card from idea to scale, with its brief, editor and results attached. Click a card to move it forward.</p>
+ return ex+`<p class="sub">Every concept is one card from idea to scale, with its brief, editor and results attached. Click a card to move it forward.</p>
  <div class="kb">${COLS.map((c,ci)=>{const cards=K.map((k,ki)=>[k,ki]).filter(x=>x[0][2]===ci);return `<div class="kc"><h5>${c}<b>${cards.length}</b></h5>${cards.map(([k,ki])=>`<button class="kt" data-k="${ki}"><b>${k[0]}</b><small>${k[1]}</small><span class="tg">${['Queued','Gates passed','Editing','Reading results','Scaling'][ci]}</span></button>`).join('')}</div>`}).join('')}</div>
- ${gives(S[3])}<p class="sample">Example data. Changes on every visit.</p>`;
+ ${gives(S[3])}<p class="sample">Example data.</p>`;
 }
 /* agents */
-const A=[['Research agent','Reading customer conversations',['collected '+ri(200,900)+' new customer notes','tagged '+ri(20,60)+' beliefs and failed fixes','flagged '+ri(2,9)+' phrases for new hooks']],['Strategy agent','Ranking next week\'s tests',['ranked '+ri(10,30)+' open concepts by cost to test','matched '+ri(2,7)+' proven structures to new buyers','drafted the weekly test plan']],['Copy reviewer','Reading hooks into full ads',['read '+ri(10,30)+' hooks into their full ads','sent '+ri(1,4)+' back with notes','passed the rest to the brief']],['Editor assistant','Shot plans for open briefs',['planned every shot line by line','matched visuals to each feeling','queued pilot cuts for review']],['Media analyst','Next run at 9:00 am',['last run: read every ad by its role','sent the morning report','next run scheduled']],['Final judge','Last check on open briefs',['checked gates on '+ri(2,5)+' briefs','returned '+ri(0,2)+' with fixes','approved the rest']]].map(a=>[a[0],a[1],a[0]==='Media analyst'?0:ri(35,95),a[2]]);
+let A_i=0;const A=[['Research agent','Reading customer conversations',['collected 550 new customer notes','tagged 40 beliefs and failed fixes','flagged 6 phrases for new hooks']],['Strategy agent','Ranking next week\'s tests',['ranked 20 open concepts by cost to test','matched 4 proven structures to new buyers','drafted the weekly test plan']],['Copy reviewer','Reading hooks into full ads',['read 20 hooks into their full ads','sent 2 back with notes','passed the rest to the brief']],['Editor assistant','Shot plans for open briefs',['planned every shot line by line','matched visuals to each feeling','queued pilot cuts for review']],['Media analyst','Next run at 9:00 am',['last run: read every ad by its role','sent the morning report','next run scheduled']],['Final judge','Last check on open briefs',['checked gates on 4 briefs','returned 1 with fixes','approved the rest']]].map(a=>[a[0],a[1],a[0]==='Media analyst'?0:[82,64,91,47,0,73][A_i++],a[2]]);
 let aSel=0;
 function agents(){
  const a=A[aSel];
- return `<p class="sub">Specialist AI agents work every step of the loop, each with one job and a strict checklist. People make the calls that matter. Click an agent to see what it did today.</p>
+ return ex+`<p class="sub">Specialist AI agents work every step of the loop, each with one job and a strict checklist. People make the calls that matter. Click an agent to see what it did today.</p>
  <div class="ag">${A.map((x,k)=>`<button class="agt${k===aSel?' on':''}" data-a="${k}"><b><i class="${x[2]?'':'idle'}"></i>${x[0]}</b><small>${x[1]}</small><div class="meter"><i style="width:${x[2]}%"></i></div></button>`).join('')}</div>
  <div class="log" aria-live="polite">${a[3].map(l=>`<div><span>${a[0].toLowerCase().replace(/ /g,'-')} ›</span> ${l}</div>`).join('')}</div>
  ${gives(S[4])}<p class="sample">Example activity.</p>`;
 }
 /* desk */
 let win='7d',dSel=-1;const DD={};
-function deskData(){if(DD[win])return DD[win];const used=new Set();return DD[win]=Array.from({length:22},()=>{let n;do{n=ri(10,99)}while(used.has(n));used.add(n);return{n:'Concept '+n,role:pick(['TOF','TOF','MOF','BOF']),spend:Math.round(150+rnd()**1.6*4200),cpa:Math.round(38+rnd()*95),hook:ri(16,40)}})}
+function deskData(){if(DD[win])return DD[win];seed={'3d':11,'7d':29,'14d':53}[win]*7919;const used=new Set();return DD[win]=Array.from({length:22},()=>{let n;do{n=ri(10,99)}while(used.has(n));used.add(n);return{n:'Concept '+n,role:pick(['TOF','TOF','MOF','BOF']),spend:Math.round(150+rnd()**1.6*4200),cpa:Math.round(38+rnd()*95),hook:ri(16,40)}})}
 function desk(){
  const d=deskData(),tot=d.reduce((a,b)=>a+b.spend,0),hold=d.filter(x=>x.cpa<=90&&x.spend>1000).length;
  const top=[...d].sort((a,b)=>b.hook-a.hook).slice(0,5);
- return `<p class="sub">Every ad is judged by its job in the funnel over 3, 7 and 14 days, by what it costs to win a new customer. Switch the window and click a dot.</p>
+ return ex+`<p class="sub">Every ad is judged by its job in the funnel over 3, 7 and 14 days, by what it costs to win a new customer. Switch the window and click a dot.</p>
  <div class="ctl">${['3d','7d','14d'].map(w=>`<button class="cbtn" data-w="${w}" aria-pressed="${w===win}">${w.replace('d',' days')}</button>`).join('')}</div>
  <div class="desk"><div><div class="chart"><svg id="sc" role="img" aria-label="Spend versus cost per new customer by concept"></svg></div><div class="read" id="rd">Dots under the line are inside the target range. Spend and time decide what scales.</div></div>
  <div><div class="kpis"><div><b>$${(tot/1000).toFixed(1)}k</b><span>spend in window</span></div><div><b>${hold}</b><span>holding at target</span></div><div><b>${d.length}</b><span>concepts live</span></div></div>
